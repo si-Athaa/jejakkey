@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Teka-Teki Jejak Kunci</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: #0f172a;
+      padding: 30px;
+      border-radius: 14px;
+      width: 360px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    }
+    input, button {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      width: 100%;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+    button {
+      background: #38bdf8;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .hidden { display: none; }
+    .success {
+      color: #22c55e;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+    .coords {
+      font-family: monospace;
+      background: #020617;
+      padding: 8px;
+      border-radius: 6px;
+      margin-top: 10px;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+
+  <!-- STEP 1: CODE -->
+  <div id="step1">
+    <h2>🔐 Masukkan Code Dulu</h2>
+    <input type="text" id="codeInput" placeholder="Masukkan code...">
+    <button onclick="checkCode()">Cek Code</button>
+    <p id="codeMsg"></p>
+  </div>
+
+  <!-- STEP 2: PUZZLE -->
+  <div id="step2" class="hidden">
+    <h2>🧩 Teka-Teki</h2>
+    <p>
+      Aku selalu ada di rumah,  
+      tapi bukan manusia.  
+      Aku bisa dibuka & ditutup,  
+      tapi bukan buku.  
+      Siapakah aku?
+    </p>
+    <input type="text" id="puzzleInput" placeholder="Jawabanmu...">
+    <button onclick="checkPuzzle()">Jawab</button>
+    <p id="puzzleMsg"></p>
+  </div>
+
+  <!-- STEP 3: RESULT -->
+  <div id="step3" class="hidden">
+    <h2>🕵️‍♂️ Jejak Terakhir Ditemukan</h2>
+    <p class="success">Lokasi terakhir Kunci Rumah:</p>
+    <div class="coords">
+      -6.439750826232381,<br>
+      106.82564193809729
+    </div>
+    <p style="margin-top:10px;font-size:13px;color:#94a3b8;">
+      Masukkan koordinat ini ke Google Maps…
+    </p>
+  </div>
+
+</div>
+
+<script>
+  function checkCode() {
+    const code = document.getElementById("codeInput").value.trim();
+    if (code === "RMKLXPSGO") {
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+    } else {
+      document.getElementById("codeMsg").innerText = "❌ Code salah!";
+    }
+  }
+
+  function checkPuzzle() {
+    const answer = document.getElementById("puzzleInput").value.toLowerCase().trim();
+    if (answer === "pintu" || answer === "pintu rumah") {
+      document.getElementById("step2").classList.add("hidden");
+      document.getElementById("step3").classList.remove("hidden");
+    } else {
+      document.getElementById("puzzleMsg").innerText = "❌ Jawaban belum tepat!";
+    }
+  }
+</script>
+
+</body>
+</html>
